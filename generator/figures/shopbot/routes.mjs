@@ -4,17 +4,17 @@
 // X cable carrier: fixed end at the middle of the trough on the front side; the chain lies in the trough
 // toward the gantry, turns up through a half circle and runs back to the upper X bracket on the near end plate.
 export function xChainRoute(g, gx) {
-  const { troughY, troughZ, fixedX, bracketZ, r } = g.xchain;
-  const dir = gx >= fixedX ? 1 : -1;
-  const bend = gx + dir * r;
+  const { troughY, troughZ, fixedX, upperHomeX, bracketZ, r } = g.xchain;
+  // The return bend moves half the bracket displacement. One straight run pays out
+  // exactly what the other takes up; one bend radius of straight remains at each limit.
+  const bend = (upperHomeX + gx) / 2 + r;
   const pts = [[fixedX, troughY, troughZ]];
-  if (Math.abs(bend - fixedX) > 2) pts.push([bend - dir * 1, troughY, troughZ]);
+
   for (let i = 0; i <= 8; i++) {
     const a = (i / 8) * Math.PI;
-    pts.push([bend + dir * r * Math.sin(a), troughY, troughZ + r - r * Math.cos(a)]);
+    pts.push([bend + r * Math.sin(a), troughY, troughZ + r - r * Math.cos(a)]);
   }
-  pts.push([gx, troughY, troughZ + 2 * r]);
-  pts.push([gx - dir * 0.01, troughY, bracketZ]);
+  pts.push([gx, troughY, bracketZ]);
   return pts;
 }
 

@@ -30,7 +30,9 @@ const RACK_Z = [84, 87];
 const RACK_T = 1.4;
 const FAR = { outer: T.farOuter, inner: T.farOuter + T.sideW, sign: -1 };
 const NEAR = { outer: T.nearOuter, inner: T.nearOuter - T.sideW, sign: 1 };
-const LEG_XS = [T.x0 + 12, (T.x0 + T.x1 - 7.5) / 2, T.x1 - 19.5];
+const legWidth = 7.5, legEndInset = 12;
+const LEG_XS = [T.x0 + legEndInset, (T.x0 + T.x1 - legWidth) / 2, T.x1 - legEndInset - legWidth];
+const legY = side => (side === NEAR ? side.inner : side.outer) + 1;
 const PLATE = { bottomHalf: 25, topHalf: 15, z0: 78, z1: 126, t: 2, gap: 1.6 };
 const BEAM = { half: 6, z: [101, 126] };
 const CAR = { half: 20, z: [99, 134], x: [10, 12] }; // x relative to beam centre
@@ -66,20 +68,23 @@ back.push(`<path class="iso-halo" d="${k.haloOf(FLOOR, -4, 4, P)}"/>`);
 
 function leg(x, side) {
   setLayer(side === NEAR ? LAYER.nearStatic : LAYER.farStatic, "stand");
-  const y0 = side === NEAR ? side.inner + 1 : side.outer + 1;
+  const y0 = legY(side);
   const F = G.frameOf([x + 3.75, y0 + 3.75, 0], AZ, AX, AY);
   const pad = record(A.disc(F, 0, 1.4, 4.2, { name: "stand.pad", ground: true }));
   put("stand.pad", [x + 3.75, y0 + 3.75, 0.7], S(G.disc(0, 1.4, 4.2, F, P, { steps: 32 }), { tone: "lo" }), [pad]);
   disc("stand.nut", F, 1.4, 3, 2.6, { tone: "mid" }, { steps: 6 });
   disc("stand.stem", F, 3, 6, 1.1, { tone: "mid" });
   box("stand.leg", [x, y0, 6], [x + 7.5, y0 + 7.5, SIDE_Z[0]], { tone: "lo" }, { r: 0.6, steps: 3, inner: Ln(k.sideSeam({ x, y: y0, w: 7.5, d: 7.5, r: 0.6 }, 9, P, 3), { tone: "faint" }) });
-  // gusset brace: a diagonal bar from the leg up to the side extrusion, on the +x side of the leg
-  const inward = x === LEG_XS[2] ? -1 : 1;
-  const edge = inward > 0 ? x + 7.5 : x;
-  const BF = G.frameOf([0, y0 + 3.75 - 2.2, 0], AY, AX, AZ);
-  prism("stand.brace", BF, [[edge, 33], [edge + inward * 30, SIDE_Z[0] - 2], [edge + inward * 30, SIDE_Z[0]], [edge, 35]], 0, 4.4, { tone: "lo" });
+  // Clip the diagonal to the leg face and the rail underside, giving both ends a bearing face.
+  const reach = 30, footZ = 33, thicknessZ = 2, top = SIDE_Z[0], halfDepth = 2.2;
+  const dir = x + legWidth + reach > T.x1 ? -1 : 1;
+  const edge = dir > 0 ? x + legWidth : x, tip = edge + dir * reach;
+  const seat = reach * thicknessZ / (top - footZ);
+  const profile = [[edge, footZ], [tip, top], [tip - dir * seat, top], [edge, footZ + thicknessZ]];
+  const BF = G.frameOf([0, y0 + legWidth / 2 + halfDepth, 0], [0, -1, 0], AX, AZ);
+  prism("stand.brace", BF, dir > 0 ? profile : profile.reverse(), 0, 2 * halfDepth, { tone: "lo" });
   // upper table support: steel channel under the side at this station, reaching across to the other side
-  if (side === NEAR) box("stand.support", [x, FAR.inner, SIDE_Z[0] - 6], [x + 7.5, NEAR.inner, SIDE_Z[0]], { tone: "lo" }, { r: 0.4, steps: 2 });
+  if (side === NEAR) box("stand.support", [x, legY(FAR) + legWidth, SIDE_Z[0] - 6], [x + legWidth, legY(NEAR), SIDE_Z[0]], { tone: "lo" }, { r: 0.4, steps: 2 });
   // lower cross stretcher between the leg pair
   if (side === NEAR) box("stand.stretcher", [x + 1, FAR.outer + 8.5, 22], [x + 6.5, NEAR.inner + 1, 27], { tone: "lo" }, { r: 0.4, steps: 2 });
 }
@@ -109,9 +114,12 @@ sideOf(NEAR, "near");
 
 // cross supports and the deck
 setLayer(LAYER.nearStatic, "stand");
-for (let i = 0; i < 9; i++) {
-  const x = T.x0 + 6 + i * (T.x1 - T.x0 - 15) / 8;
-  box("stand.bearer", [x, FAR.inner, 80], [x + 5, NEAR.inner, 86], { tone: "mid" }, { r: 0.4, steps: 2 });
+const bearerWidth = 5, bearerInset = 6, maxBearerPitch = 50.5; // illustrative framing, cm
+const bearerSpan = T.x1 - T.x0 - 2 * bearerInset - bearerWidth;
+const bays = Math.ceil(bearerSpan / maxBearerPitch);
+for (let i = 0; i <= bays; i++) {
+  const x = T.x0 + bearerInset + i * bearerSpan / bays;
+  box("stand.bearer", [x, FAR.inner, 80], [x + bearerWidth, NEAR.inner, 86], { tone: "mid" }, { r: 0.4, steps: 2 });
 }
 box("deck.ply", [T.x0 + 2, FAR.inner, 86], [T.x1 - 2, NEAR.inner, 88], { tone: "lo" }, { r: 0.3, steps: 2 });
 {
@@ -198,7 +206,8 @@ mesh({ kind: "lathe", name: "zplate.post", F: { o: ZZ.post, a: [0, 0, 1], u: [1,
 // ---------------------------------------------------------------- control box, VFD, pendant, PC (front side, X = 0 end)
 {
   setLayer(LAYER.nearStatic, "stand");
-  const CB = { x0: 312, x1: 372, y0: NEAR.inner - 25, y1: NEAR.inner, z0: 12, z1: 70 };
+  const cabinetEndInset = 47, cabinetWidth = 60, cabinetEnd = T.x1 - cabinetEndInset;
+  const CB = { x0: cabinetEnd - cabinetWidth, x1: cabinetEnd, y0: NEAR.inner - 25, y1: NEAR.inner, z0: 12, z1: 70 };
   const face = CB.y1 + 0.01;
   // brackets to the inside of the table side
   for (const x of [CB.x0 + 4, CB.x1 - 6]) box("box.bracket", [x, CB.y1 - 3, CB.z1], [x + 2, CB.y1 + 2, SIDE_Z[0]], { tone: "lo" }, { r: 0.3, steps: 2 });
@@ -225,7 +234,8 @@ mesh({ kind: "lathe", name: "zplate.post", F: { o: ZZ.post, a: [0, 0, 1], u: [1,
     disc(`box.gland.${i}`, F, 0, 1.6, 1.2, { tone: "lo" }, { steps: 16 });
   });
   // VFD further along the side, same mounting
-  const VB = { x0: 250, x1: 272, y0: NEAR.inner - 18, y1: NEAR.inner, z0: 40, z1: 70 };
+  const vfdEnd = CB.x0 - 40, vfdWidth = 22;
+  const VB = { x0: vfdEnd - vfdWidth, x1: vfdEnd, y0: NEAR.inner - 18, y1: NEAR.inner, z0: 40, z1: 70 };
   for (const x of [VB.x0 + 3, VB.x1 - 5]) box("vfd.bracket", [x, VB.y1 - 3, VB.z1], [x + 2, VB.y1 + 2, SIDE_Z[0]], { tone: "lo" }, { r: 0.3, steps: 2 });
   box("vfd", [VB.x0, VB.y0, VB.z0], [VB.x1, VB.y1, VB.z1], { tone: "mid" }, { r: 0.8, steps: 3, bevel: 0.5, inner: Ln(k.sideSeam({ x: VB.x0, y: VB.y0, w: VB.x1 - VB.x0, d: VB.y1 - VB.y0, r: 0.8 }, VB.z1 - 10, P, 3), { tone: "faint" }) });
   const windowLine = [[VB.x0 + 5, VB.y1 + 0.01, VB.z1 - 7], [VB.x0 + 17, VB.y1 + 0.01, VB.z1 - 7], [VB.x0 + 17, VB.y1 + 0.01, VB.z1 - 3.5], [VB.x0 + 5, VB.y1 + 0.01, VB.z1 - 3.5]];
@@ -276,14 +286,20 @@ mesh({ kind: "lathe", name: "zplate.post", F: { o: ZZ.post, a: [0, 0, 1], u: [1,
 }
 
 // ---------------------------------------------------------------- X cable carrier trough and brackets (front side)
-const XCHAIN = { troughY: 244, troughZ: 69.2, fixedX: (T.x0 + T.x1 - 13) / 2, bracketZ: 97.2, r: 14 };
+const chainRadius = 2.2, bendRadius = 14, troughFloor = 66, floorThickness = 1;
+const troughY = NEAR.outer + 26.4, troughZ = troughFloor + floorThickness + chainRadius;
+const upperHomeX = ORIGIN.x - SPX; // moving end meets the home-facing face of the upper bracket
+const XCHAIN = { troughY, troughZ, fixedX: upperHomeX - MACHINE.travel.x / 2,
+  upperHomeX, bracketZ: troughZ + 2 * bendRadius, r: bendRadius };
 {
   setLayer(LAYER.front, "stand");
-  const TR = { y0: 240.5, y1: 247.5, z0: 66, z1: 72, x0: T.x0 + 15, x1: T.x1 - 28 };
+  const TR = { y0: troughY - 3.5, y1: troughY + 3.5, z0: troughFloor, z1: SIDE_Z[0],
+    x0: Math.max(T.x0, upperHomeX - MACHINE.travel.x - chainRadius), x1: upperHomeX + 2 * bendRadius + chainRadius };
   box("xchain.trough", [TR.x0, TR.y0, TR.z0], [TR.x1, TR.y1, TR.z0 + 1], { tone: "lo" });
   for (const y of [TR.y0, TR.y1 - 0.7]) box("xchain.trough", [TR.x0, y, TR.z0 + 1], [TR.x1, y + 0.7, TR.z1], { tone: "lo" });
   box("xchain.fixed", [XCHAIN.fixedX - 1.2, TR.y0 + 0.7, TR.z0 + 1], [XCHAIN.fixedX, TR.y1 - 0.7, TR.z1], { tone: "lo" });
-  for (const x of [TR.x0 + 45, XCHAIN.fixedX, TR.x1 - 41]) {
+  const endInset = (TR.x1 - TR.x0) / 8;
+  for (const x of [TR.x0 + endInset, XCHAIN.fixedX, TR.x1 - endInset]) {
     box("xchain.bracket", [x, NEAR.outer, TR.z0 - 2], [x + 2.4, NEAR.outer + 2.4, 76], { tone: "lo" });
     box("xchain.bracket", [x, NEAR.outer + 2.4, TR.z0 - 2], [x + 2.4, TR.y1, TR.z0], { tone: "lo" });
   }
