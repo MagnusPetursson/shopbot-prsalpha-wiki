@@ -1,10 +1,10 @@
-// Shared truth for the ShopBot PRSalpha 144-60 figure. World units are centimetres, z up.
+// Shared truth for the ShopBot PRSalpha 120-60 figure. World units are centimetres, z up.
 // World axes: machine X runs along -world x (machine X = 0 at the +x end, nearest the viewer), machine Y runs
-// along -world y (Y = 0 at the front side, nearest the viewer). Sources: research/prsalpha.md.
+// along -world y (Y = 0 at the front side, nearest the viewer). Dimensions: ShopBot PRSalpha Specifications, JUL2023, p. 1 (source 1).
 
 export const MACHINE = {
-  name: "ShopBot PRSalpha 144-60",
-  travel: { x: 388.6, y: 155, z: 20.3 }, // 153 x 61 x 8 in movement area, 2023 spec sheet
+  name: "ShopBot PRSalpha 120-60",
+  travel: { x: 327.66, y: 154.94, z: 20.32 }, // 129 x 61 x 8 in movement area, 2023 spec sheet
   rapid: { xy: 76.2, z: 38.1 }, // 1800 in/min XY, 900 in/min Z
   stepsPerCm: 977.5, // 2482.8 steps/in with 30-tooth pinions through 7.2:1 alphaStep gearboxes
   gearbox: 7.2,
@@ -14,7 +14,9 @@ export const MACHINE = {
 };
 
 // Table geometry that the toolpath needs
-export const TABLE = { x0: 0, x1: 419, farOuter: 20, nearOuter: 217.6, sideW: 10, deckTop: 90 }; // 165 in footprint; 77-13/16 in rail spacing
+// Keep the operator station and its detail views in a fixed world frame.
+const homeEnd = 419, frameLength = 358.14; // illustrative 141 in frame, not a measured bed
+export const TABLE = { x0: homeEnd - frameLength, x1: homeEnd, farOuter: 20, nearOuter: 217.6, sideW: 10, deckTop: 90 }; // illustrative 77-13/16 in rail spacing
 export const ORIGIN = { x: TABLE.x1 - 14, y: TABLE.nearOuter - TABLE.sideW - 11 }; // machine (0,0) in world cm
 export const DECK_TOP = TABLE.deckTop;
 export const STOCK = { w: 244, d: 122, t: 1.8 }; // 2440 x 1220 x 18 plywood, corner at machine (2, 2)

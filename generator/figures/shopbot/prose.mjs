@@ -31,14 +31,14 @@ export const PROSE_CSS = `
 const c = (...n) => `<span class="sb-cite">[${n.join(",")}]</span>`;
 
 export const INTRO = `
-<div class="sb-kicker">Anatomy · Fab Lab / University of Iceland · ShopBot PRSalpha 144-60</div>
-<h1>The ShopBot PRSalpha 144-60, taken apart</h1>
-<p class="sb-lead">A moving-gantry router for 12 × 5 ft sheets. Four closed-loop stepper motors pull a bridge, a car and a Z plate along racks on hardened V-rails; a 3 kW (4 hp) HSD spindle does the cutting; the figure below acts out the ten most common ways it goes wrong. The figure below is a working model: run the file, then press a fault key to see which part fails, why, and what cures it.</p>
+<div class="sb-kicker">Anatomy · Fab Lab / University of Iceland · ShopBot PRSalpha 120-60</div>
+<h1>The ShopBot PRSalpha 120-60, taken apart</h1>
+<p class="sb-lead">A moving-gantry router for 10 × 5 ft sheets. Four closed-loop stepper motors pull a bridge, a car and a Z plate along racks on hardened V-rails; a 3 kW (4 hp) HSD spindle does the cutting; the figure below acts out the ten most common ways it goes wrong. The figure below is a working model: run the file, then press a fault key to see which part fails, why, and what cures it.</p>
 `;
 
 export const AFTER_FIGURE = `
 <h2>1 · What it is, in numbers</h2>
-<p>“144-60” is the sheet class: 144 × 60 in (3.66 × 1.52 m). The 2023 specification sheet lists a <b>153 × 61 × 8 in (3.89 × 1.55 × 0.20 m) movement area</b> and a <b>168 × 91 × 67 in (4.27 × 2.31 × 1.70 m) footprint</b>; the May 2022 assembly guide still describes the conventional <b>6 in (152 mm) Z</b>, with 12 in and 24 in tall-Z options.${c(1, 2)} Before running a tall setup, have staff check that the stock, fixtures, tool length and retract height fit. Do not disable limits.</p>
+<p>“120-60” is the sheet class: 120 × 60 in (3.05 × 1.52 m). The 2023 specification sheet lists a <b>129 × 61 × 8 in (3.28 × 1.55 × 0.20 m) movement area</b> and a <b>144 × 91 × 67 in (3.66 × 2.31 × 1.70 m) footprint</b>. The bed supports the stock; measure the fitted spoilboard for its actual dimensions. The May 2022 assembly guide still describes the conventional <b>6 in (152 mm) Z</b>, with 12 in and 24 in tall-Z options.${c(1, 2)} Before running a tall setup, have staff check that the stock, fixtures, tool length and retract height fit. Do not disable limits.</p>
 <dl class="sb-table">
 <dt>table</dt><dd>bolted steel legs and supports with aluminium T-slot side extrusions. Base layer 3/4 in plywood on 3/8 in carriage bolts, replaceable 3/4 in MDF spoilboard on top.${c(1, 2, 3)}</dd>
 <dt>rails</dt><dd>hardened steel <b>V-rails</b> with <b>V-roller</b> bearings on X and Y; eccentric rollers set the preload on the YZ car. Z rides a captured rail on five bearings per side (three concentric, two eccentric).${c(1, 13, 18, 19)}</dd>
@@ -125,7 +125,7 @@ export const MAINTENANCE = `
 `;
 
 export const SOURCES = [
-  [1, "ShopBot PRSalpha Specifications, JUL 2023 (FabLab Nepal mirror)", "https://www.fablabnepal.org/storage/uploads/66f01f7b-e155-498b-b9c1-ededefd3f47d/PRSalphaSpecSheet_JUN2023.pdf"],
+  [1, "ShopBot PRSalpha Specifications, JUL 2023", "https://shopbottools.com/wp-content/uploads/2024/01/PRSalphaSpecSheet_JUN2023.pdf"],
   [2, "ShopBot SBG00443 PRSalpha Assembly Guide, May 2022 (incl. dust-foot and maintenance appendices)", "https://shopbottools.com/wp-content/uploads/2024/01/SBG00443_PRSalpha_Assembly.pdf"],
   [3, "ShopBot PRS Assembly Manual, legacy edition", "https://wiki.makesantafe.org/shopbotassembly.pdf"],
   [4, "ShopBot Quick-Start Guide, PRSalpha and PRSstandard, Oct 2016", "https://shopbottools.com/wp-content/uploads/2024/01/QuickstartGuidePRSAlphaStandard.pdf"],

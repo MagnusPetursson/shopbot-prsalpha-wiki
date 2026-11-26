@@ -1,5 +1,5 @@
-# ShopBot PRSalpha 144-60: operating procedures
-Machine: University of Iceland prototyping lab, PRSalpha 144-60, alpha controller, HSD-class spindle with VFD.
+# ShopBot PRSalpha 120-60: operating procedures
+Machine: University of Iceland prototyping lab, PRSalpha 120-60, alpha controller, HSD-class spindle with VFD.
 Audience: first-time CNC students. References use the source tags below.
 **Source tags**
 - [QS p.N] = Quick-Start Guide for PRSalpha and PRSstandard, Oct 2016 (printed page number)

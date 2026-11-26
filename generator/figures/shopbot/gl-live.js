@@ -1,4 +1,4 @@
-// ShopBot PRSalpha 144-60 in raw WebGL2 (no libraries): per-group materials, hemispheric + key light with a wrap term,
+// ShopBot PRSalpha 120-60 in raw WebGL2 (no libraries): per-group materials, hemispheric + key light with a wrap term,
 // soft planar shadows, a fading ground grid, depth-faded edges, staged fault sequences with callouts, and a camera with
 // sliders, orthographic mode, keyboard orbit, saved views and a shareable URL hash. Same model, program and faults as the SVG page.
 const D = __DATA__;

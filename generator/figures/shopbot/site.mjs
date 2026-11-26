@@ -82,7 +82,7 @@ const navList = (current) => `<ol>${PAGES.map((p) => `<li><a href="${p.file}"${p
 const nav = (current) => {
   const cur = PAGES.find((p) => p.file === current);
   return `<header class="sb-mast">
-<div class="sb-mast-top"><a class="sb-brand" href="index.html"${current === "index.html" ? ' aria-current="page"' : ""}><span class="sb-brand-name">ShopBot PRSalpha <span>144-60</span></span><span class="sb-brand-sub">Prototyping Lab · University of Iceland</span></a>
+<div class="sb-mast-top"><a class="sb-brand" href="index.html"${current === "index.html" ? ' aria-current="page"' : ""}><span class="sb-brand-name">ShopBot PRSalpha <span>120-60</span></span><span class="sb-brand-sub">Prototyping Lab · University of Iceland</span></a>
 <details class="sb-navm"><summary><span>${cur ? `${cur.n} ${cur.nav}` : current === "webgl.html" ? "3D model" : "Contents"}</span><span class="sb-navm-k" aria-hidden="true">Contents</span></summary><nav aria-label="Site (compact)">${navList(current)}<a class="sb-navm-3d" href="webgl.html">3D model, full screen</a><a href="${THEME === "light" ? "../" : "light/"}${current}">${THEME === "light" ? "Dark" : "Light"} version</a><a href="${THEME === "light" ? "../" : ""}shopbot-handbook.pdf">Student handbook (PDF)</a><a href="${THEME === "light" ? "../" : ""}shopbot-wiki.pdf">Full wiki (PDF)</a></nav></details></div>
 <nav class="sb-nav" aria-label="Site">${navList(current)}</nav>
 <div class="sb-public-links" style="padding:8px 24px;font-size:13px;display:flex;gap:20px;flex-wrap:wrap"><a href="${THEME === "light" ? "../" : "light/"}${current}">${THEME === "light" ? "Dark" : "Light"} version</a><a href="${THEME === "light" ? "../" : ""}shopbot-handbook.pdf">Student handbook (PDF)</a><a href="${THEME === "light" ? "../" : ""}shopbot-wiki.pdf">Full wiki (PDF)</a></div>
@@ -93,7 +93,7 @@ const pager = (i) => {
   return `<nav class="sb-pager" aria-label="Previous and next">${prev ? `<a class="prev" href="${prev.file}"><span>Previous · ${prev.n}</span>${prev.nav}</a>` : `<a class="prev" href="index.html"><span>Previous</span>Start</a>`}${next ? `<a class="next" href="${next.file}"><span>Next · ${next.n}</span>${next.nav}</a>` : `<a class="next" href="index.html"><span>Back to</span>Start</a>`}</nav>`;
 };
 const head = (p, extra = "") => `<header class="sb-phead"><div class="sb-kicker"><span>${p.n}</span>${p.nav}</div><h1>${p.title}</h1><p class="sb-lead">${p.sub}</p>${extra}</header>`;
-export const colophon = `<footer class="sb-colophon"><span>ShopBot PRSalpha 144-60 · Prototyping Lab, University of Iceland</span><span>References: <a href="maintain.html#sources">Maintenance → Sources</a>.</span></footer>`;
+export const colophon = `<footer class="sb-colophon"><span>ShopBot PRSalpha 120-60 · Prototyping Lab, University of Iceland</span><span>References: <a href="maintain.html#sources">Maintenance → Sources</a>.</span></footer>`;
 
 // --------------------------------------------------------------- shell CSS (also injected into webgl.html)
 export const SHELL_CSS = `
@@ -462,7 +462,7 @@ body[data-theme=light] .sb-figure-block{--anatomy-muted:#8c8c90}
 `;
 
 function page(p, i, body, script = "", { bodyClass = "" } = {}) {
-  let html = k.pageHtml({ title: p.file === "index.html" ? "ShopBot PRSalpha 144-60" : `${p.title} — ShopBot PRSalpha 144-60`, theme: THEME, body: `<style>${PROSE_CSS}${SHELL_CSS}${V.VIS_CSS}${SITE_CSS}</style>${nav(p.file)}<article class="sb-doc">${p.noHead ? "" : head(p, p.headExtra || "")}${body}${i >= 0 ? pager(i) : ""}${colophon}</article>`, script, width: 1200 });
+  let html = k.pageHtml({ title: p.file === "index.html" ? "ShopBot PRSalpha 120-60" : `${p.title} — ShopBot PRSalpha 120-60`, theme: THEME, body: `<style>${PROSE_CSS}${SHELL_CSS}${V.VIS_CSS}${SITE_CSS}</style>${nav(p.file)}<article class="sb-doc">${p.noHead ? "" : head(p, p.headExtra || "")}${body}${i >= 0 ? pager(i) : ""}${colophon}</article>`, script, width: 1200 });
   html = html.replace("</title>", `</title>${FONTS}`);
   if (bodyClass) html = html.replace('<body class="iso"', `<body class="iso ${bodyClass}"`);
   BODIES[p.file] = { body, script };
@@ -505,7 +505,7 @@ export const mech = stripH2(numbers).replace(/<h3>What it is, in numbers<\/h3>[\
 export const numbersHtml = (numbers.match(/<h3>What it is, in numbers<\/h3>[\s\S]*?(?=<h3>)/) || [numbers.match(/<h2>[^<]*numbers<\/h2>[\s\S]*?(?=<h2>)/)?.[0] || ""])[0].replace(/<h[23]>[^<]*<\/h[23]>/, "");
 page(PAGES[1], 1, `<div class="sb-stage-wrap"><iframe class="sb-gl-frame" src="webgl.html?embed" title="ShopBot PRSalpha 3D model: drag to orbit, wheel to zoom" loading="eager"></iframe>
 <div class="sb-stage-note"><span>The machine in 3D</span><a href="webgl.html">Open the model full screen →</a></div></div>
-<div class="sb-specrow">${V.stats([["Sheet", "12 × 5 ft"], ["Travel", "153 × 61 in"], ["Motors", "4 closed-loop alphaStep"], ["Drive", "7.2 : 1, rack and pinion"], ["Rapid", "30 in/s · 760 mm/s"], ["Spindle", "12 000 rpm typical, 6–18k"], ["Resolution", "0.0004 in ≈ 0.01&nbsp;mm"]])}</div>
+<div class="sb-specrow">${V.stats([["Sheet class", "10 × 5 ft"], ["XYZ travel", "129 × 61 × 8 in"], ["Motors", "4 closed-loop alphaStep"], ["Drive", "7.2 : 1, rack and pinion"], ["Rapid", "30 in/s · 760 mm/s"], ["Spindle", "12 000 rpm typical, 6–18k"], ["Resolution", "0.0004 in ≈ 0.01&nbsp;mm"]])}</div>
 <p class="sb-measure sb-aside" id="rotary-axis"><b>Rotary axis.</b> The chuck beside the table is for staff only. Leave it alone.</p>
 <div class="sb-measure sb-group">${details("How the mechanisms work", mech.replace(/<h3>[^<]*How the mechanisms work<\/h3>/, ""))}${details("The machine in numbers", numbersHtml)}</div>`);
 
@@ -624,7 +624,7 @@ body.embed .sb-glbar,body.embed .sbx-head h1,body.embed .sbx-meta{display:none}
 if (!NO_WRITE) writeFileSync(join(OUT, "webgl.html"), glOut.replace("</body>", `${GL_EMBED_JS}</body>`));
 
 // ---- Index
-const idx = { file: "index.html", title: "The ShopBot PRSalpha 144-60", noHead: true };
+const idx = { file: "index.html", title: "The ShopBot PRSalpha 120-60", noHead: true };
 const where = [
   ["Before your induction", "01 Rules", "rules.html"],
   ["Learning the machine", "02 The machine", "machine.html"],
@@ -632,7 +632,7 @@ const where = [
   ["Machine stopped or bad cut", "06 Troubleshooting", "trouble.html", "danger"],
   ["Feeds and posting", "07 Feeds & CAM", "feeds.html"],
 ];
-page(idx, -1, `<header class="sb-hero"><div><div class="sb-kicker"><span>00</span>A teaching site for the prototyping lab</div><h1>The ShopBot PRSalpha <em>144-60</em></h1><p class="sb-lead">Operation, troubleshooting and maintenance.</p><a class="sb-cta" href="rules.html">Read the rules <i>→</i></a></div>
+page(idx, -1, `<header class="sb-hero"><div><div class="sb-kicker"><span>00</span>A teaching site for the prototyping lab</div><h1>The ShopBot PRSalpha <em>120-60</em></h1><p class="sb-lead">Operation, troubleshooting and maintenance.</p><a class="sb-cta" href="rules.html">Read the rules <i>→</i></a></div>
 <nav class="sb-where" aria-label="By situation"><div class="sb-where-h">By situation</div>${where.map(([w, p, href, cls]) => `<a href="${href}"${cls ? ` class="${cls}"` : ""}><b>${w}</b><span>${p}</span></a>`).join("")}</nav></header>
 ${sec("Safety", "Stopping the machine", "", `<div class="sb-stops-teaser"><figure>${V.spacebar()}<figcaption><b>Spacebar — routine stop</b>Motion ramps down, position is kept. Treat the spindle as live.</figcaption></figure><figure>${V.pendant()}<figcaption><b>E-stop — something is wrong</b>Spindle power off at once. Position is lost: Reset, <code>C3</code>, <code>C2</code>. <a href="rules.html#stops">Full stop procedure</a>.</figcaption></figure></div>`)}
 ${sec("Reading order", "Before your first job", "Read these six pages in order; after that, use the pre-flight checklist at the machine.", V.flow([

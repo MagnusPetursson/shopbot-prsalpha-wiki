@@ -1,10 +1,10 @@
 # ShopBot PRSalpha wiki
 
-A teaching and reference site for the **HÍ (University of Iceland) ShopBot PRSalpha 144×60**: operating procedures, zeroing, pre-flight checks, feeds and CAM, maintenance, and illustrated fault scenarios. The interactive WebGL model is explanatory, not a machine simulator or a substitute for supervised induction.
+A teaching and reference site for the **HÍ (University of Iceland) ShopBot PRSalpha 120-60**: operating procedures, zeroing, pre-flight checks, feeds and CAM, maintenance, and illustrated fault scenarios. The interactive WebGL model is explanatory, not a machine simulator or a substitute for supervised induction.
 
 **Read:** [Website](https://magnuspetursson.github.io/shopbot-prsalpha-wiki/) · [Light version](https://magnuspetursson.github.io/shopbot-prsalpha-wiki/light/) · [Student handbook PDF](https://magnuspetursson.github.io/shopbot-prsalpha-wiki/shopbot-handbook.pdf) · [Full wiki PDF](https://magnuspetursson.github.io/shopbot-prsalpha-wiki/shopbot-wiki.pdf)
 
-This guide covers HÍ’s ShopBot PRSalpha 144-60, with SB3 3.8.70 and control-box firmware 224. Follow the lab’s current induction and the manufacturer’s current instructions. This is not an official ShopBot publication.
+This guide covers HÍ’s ShopBot PRSalpha 120-60, with SB3 3.8.70 and control-box firmware 224. Follow the lab’s current induction and the manufacturer’s current instructions. This is not an official ShopBot publication.
 
 ## Rebuild
 

@@ -43,21 +43,21 @@ export const spacebar = () => {
 // ---------- plan view of the table: axes, home, job zero, stock (grid squares = 1 ft)
 export const tablePlan = () => {
   let grid = "";
-  for (let x = 110; x < 550; x += 40) grid += L(x, 44, x, 254, 'class="sb-grid"');
-  for (let y = 86; y < 254; y += 42) grid += L(70, y, 550, y, 'class="sb-grid"');
+  for (let x = 190; x < 550; x += 40) grid += L(x, 44, x, 254, 'class="sb-grid"');
+  for (let y = 86; y < 254; y += 42) grid += L(150, y, 550, y, 'class="sb-grid"');
   return S(640, 330, `${arrow("ahp")}
-${R(70, 44, 480, 210, 'fill="var(--anatomy-shade-1)" stroke="var(--anatomy-muted)" stroke-width="1.4"')}${grid}
-${R(60, 34, 500, 7, 'fill="var(--anatomy-shade-3)" stroke="var(--anatomy-muted)" stroke-width=".8"')}${R(60, 257, 500, 7, 'fill="var(--anatomy-shade-3)" stroke="var(--anatomy-muted)" stroke-width=".8"')}
+${R(150, 44, 400, 210, 'fill="var(--anatomy-shade-1)" stroke="var(--anatomy-muted)" stroke-width="1.4"')}${grid}
+${R(140, 34, 420, 7, 'fill="var(--anatomy-shade-3)" stroke="var(--anatomy-muted)" stroke-width=".8"')}${R(140, 257, 420, 7, 'fill="var(--anatomy-shade-3)" stroke="var(--anatomy-muted)" stroke-width=".8"')}
 ${R(330, 118, 190, 118, 'data-stock-plan="" fill="var(--anatomy-face)" stroke="var(--anatomy-strong)" stroke-width="1.2"')}${lbl(425, 140, "stock", 'text-anchor="middle" class="sb-vis-label sb-muted"')}
 ${L(330, 177, 520, 177, 'stroke="var(--anatomy-muted)" stroke-width=".8" stroke-dasharray="4 4"')}${L(425, 118, 425, 236, 'stroke="var(--anatomy-muted)" stroke-width=".8" stroke-dasharray="4 4"')}
-${R(128, 24, 18, 250, 'fill="var(--anatomy-mid)" fill-opacity=".45" stroke="var(--anatomy-text)" stroke-width=".8"')}
-${R(122, 128, 30, 26, 'rx="2" fill="var(--anatomy-face)" stroke="var(--anatomy-strong)" stroke-width="1.2"')}${C(137, 141, 6, 'fill="var(--anatomy-hi)"')}
-${R(62, 100, 8, 20, 'fill="var(--anatomy-hi)"')}${R(128, 266, 18, 7, 'fill="var(--anatomy-hi)"')}
-${C(70, 254, 7, 'fill="var(--anatomy-green)"')}
+${R(208, 24, 18, 250, 'fill="var(--anatomy-mid)" fill-opacity=".45" stroke="var(--anatomy-text)" stroke-width=".8"')}
+${R(202, 128, 30, 26, 'rx="2" fill="var(--anatomy-face)" stroke="var(--anatomy-strong)" stroke-width="1.2"')}${C(217, 141, 6, 'fill="var(--anatomy-hi)"')}
+${R(142, 100, 8, 20, 'fill="var(--anatomy-hi)"')}${R(208, 266, 18, 7, 'fill="var(--anatomy-hi)"')}
+${C(150, 254, 7, 'fill="var(--anatomy-green)"')}
 ${L(411, 177, 439, 177, 'stroke="var(--anatomy-red)" stroke-width="1.6"')}${L(425, 163, 425, 191, 'stroke="var(--anatomy-red)" stroke-width="1.6"')}${C(425, 177, 6, 'data-job-zero="centre" fill="var(--anatomy-red)"')}
 ${L(390, 304, 520, 304, 'stroke="var(--anatomy-strong)" stroke-width="1.4" marker-end="url(#ahp)"')}${lbl(530, 309, "+X")}
 ${L(596, 254, 596, 130, 'stroke="var(--anatomy-strong)" stroke-width="1.4" marker-end="url(#ahp)"')}${lbl(596, 118, "+Y", 'text-anchor="middle"')}
-${co(1, 186, 16, 146, 30)}${co(2, 206, 112, 152, 136)}${co(3, 30, 110, 62, 110)}${co(4, 186, 304, 146, 270)}${co(5, 36, 300, 66, 258)}${co(6, 472, 280, 431, 184)}
+${co(1, 266, 16, 226, 30)}${co(2, 286, 112, 232, 136)}${co(3, 110, 110, 142, 110)}${co(4, 266, 304, 226, 270)}${co(5, 116, 300, 146, 258)}${co(6, 472, 280, 431, 184)}
 `, "sb-plan", "Plan view: machine home at the table reference, XY job zero at the centre of the material");
 };
 

@@ -22,7 +22,7 @@ const HTML_OUT = join(HERE, "handbook.html");
 const PDF_OUT = join(HERE, "shopbot-handbook.pdf");
 const CHROME = process.env.CHROME || "chromium";
 const TODAY = new Date().toISOString().slice(0, 10);
-const FOOT = "ShopBot PRSalpha 144-60 · Prototyping Lab, University of Iceland";
+const FOOT = "ShopBot PRSalpha 120-60 · Prototyping Lab, University of Iceland";
 
 // ------------------------------------------------------------------ helpers
 // drop @media blocks (screen breakpoints and the site's own print block) so the print layout below is the only one
@@ -70,7 +70,7 @@ const hsec = (eyebrow, title, intro, inner, cls = "") => `<section class="hb-sec
 const rules = chapter("rules", `<ol class="sb-tenrules">${S.RULES.map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join("")}</ol>${S.stopsBox}${S.startBox}`);
 
 // 02 Machine: the WebGL viewer becomes a captioned still; the spec line; how the mechanisms work; the numbers
-const machine = chapter("machine", `<div class="hb-hero"><figure class="hb-still"><img src="${img("operator")}" alt=""></figure><div class="hb-hero-side"><p class="hb-cap"><b>The machine in 3D.</b> Still from the site's 3D model: table and spoilboard, the gantry (X bridge), the Y car carrying the spindle, the control PC and the wall pendant with the only <span class='nw'>E-stop</span>. Online, the model rotates and animates ten faults; chapter 06 shows five as stills.</p>${V.stats([["Sheet", "12 × 5 ft"], ["Travel", "153 × 61 in"], ["Motors", "4 closed-loop alphaStep"], ["Drive", "7.2 : 1, rack and pinion"], ["Rapid", "30 in/s · 760 mm/s"], ["Spindle", "12 000 rpm typical, 6–18k"], ["Resolution", "0.0004 in ≈ 0.01&nbsp;mm"]])}</div></div>
+const machine = chapter("machine", `<div class="hb-hero"><figure class="hb-still"><img src="${img("operator")}" alt=""></figure><div class="hb-hero-side"><p class="hb-cap"><b>The machine in 3D.</b> Still from the site's 3D model: table and spoilboard, the gantry (X bridge), the Y car carrying the spindle, the control PC and the wall pendant with the only <span class='nw'>E-stop</span>. Online, the model rotates and animates ten faults; chapter 06 shows five as stills.</p>${V.stats([["Sheet", "10 × 5 ft"], ["Travel", "129 × 61 in"], ["Motors", "4 closed-loop alphaStep"], ["Drive", "7.2 : 1, rack and pinion"], ["Rapid", "30 in/s · 760 mm/s"], ["Spindle", "12 000 rpm typical, 6–18k"], ["Resolution", "0.0004 in ≈ 0.01&nbsp;mm"]])}</div></div>
 <p class="sb-aside hb-note"><b>Rotary axis.</b> The chuck beside the table is for staff only. Leave it alone.</p>
 ${hsec("How it works", "How the mechanisms work", "", `<div class="hb-cols">${S.mech.replace(/^[\s\S]*?<h3>[^<]*How the mechanisms work<\/h3>/, "").replace(/<h3>Zeroing and homing<\/h3>[\s\S]*$/, "")}</div><p class="sb-aside hb-note">Zeroing and homing are chapter 04; dust extraction and hold-down are chapters 01 and 03.</p>`)}
 ${hsec("Reference", "The machine in numbers", "", S.numbersHtml, "hb-numbers")}`);
@@ -142,7 +142,7 @@ const TOC = [["rules"], ["machine"], ["run"], ["zero"], ["preflight"], ["trouble
   .concat([{ id: "faults", n: "A", label: "All 39 failure modes", find: "All 39 failure modes" }, { id: "glossary", n: "B", label: "Command glossary", find: "Command glossary" },
     { id: "sources", n: "C", label: "Sources", find: "\nC Sources", exact: "Sources" }]);
 const cover = (pages) => `<section class="hb-cover"><div class="hb-cover-top"><div class="sb-kicker"><span>Handbook</span>For first-course students</div>
-<h1>The ShopBot PRSalpha <em>144-60</em></h1><p class="sb-lead">Operation, zeroing, troubleshooting, feeds and maintenance. Printed companion to the lab's teaching site.</p></div>
+<h1>The ShopBot PRSalpha <em>120-60</em></h1><p class="sb-lead">Operation, zeroing, troubleshooting, feeds and maintenance. Printed companion to the lab's teaching site.</p></div>
 <div class="hb-cover-meta"><div><span>Lab</span>Prototyping Lab, University of Iceland</div><div><span>Date</span>${TODAY}</div><div><span>Version</span>Handbook 2 · this machine: ${identity.replace(/^This machine's control box: /, "").replace(/Model# (\d+)/, '<span class="nw">Model# $1</span>').replace(/SB3 version ([\d.]+)/, '<span class="nw">SB3 version $1</span>')}</div></div>
 <nav class="hb-toc" aria-label="Contents"><div class="hb-toc-h">Contents</div><ol>${TOC.map((t) => `<li><a href="#${t.id}"><span class="n">${t.n}</span><b>${t.label}</b><span class="pg">${pages?.[t.id] ?? ""}</span></a></li>`).join("")}</ol></nav>
 <p class="hb-cover-foot">References: Appendix C. Read chapters 01–05 before your induction, tear out the pre-flight sheet (page ${pages?.["ch-preflight"] ?? "—"}) and keep it at the machine.</p></section>`;
@@ -430,7 +430,7 @@ ${PF_CSS}
 // ------------------------------------------------------------------ assemble, print, number, print again
 function build(pages) {
   const body = `<style>${fontCss}${PROSE_CSS}${S.SHELL_CSS}${stripMedia(V.VIS_CSS)}${stripMedia(S.SITE_CSS)}${HB_CSS}</style><article class="sb-doc">${cover(pages)}${[rules, machine, run, zero, preflight, trouble, feeds, maintain, quiz].map((h) => localLinks(openAll(h))).join("\n")}${localLinks(appendix)}</article>`;
-  const html = k.pageHtml({ title: "ShopBot PRSalpha 144-60 — student handbook", theme: "light", body, width: 1200 });
+  const html = k.pageHtml({ title: "ShopBot PRSalpha 120-60 — student handbook", theme: "light", body, width: 1200 });
   writeFileSync(HTML_OUT, html);
   return html;
 }

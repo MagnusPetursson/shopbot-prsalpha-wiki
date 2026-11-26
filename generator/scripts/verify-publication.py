@@ -95,7 +95,7 @@ def main():
         assert 'never power down' in text.lower(), (name, 'missing end-of-job rule')
         assert 'A spacebar stop is not isolation' in text, (name, 'missing isolation rule')
         assert 'ER25' in text and 'matching nut' in text, (name, 'missing collet guidance')
-        assert not re.search(r'Press Run|Press any numbered fault|ShopBot-PRSalpha-144-60-3D-webgl\.html|instructor.*open questions', text, re.I), (name, 'interactive/draft print text')
+        assert not re.search(r'Press Run|Press any numbered fault|ShopBot-PRSalpha-\d+-\d+-3D-webgl\.html|instructor.*open questions', text, re.I), (name, 'interactive/draft print text')
         info = run('pdfinfo', str(pdf))
         page_match = re.search(r'^Pages:\s+(\d+)', info, re.M)
         assert page_match, (name, 'missing PDF page count')

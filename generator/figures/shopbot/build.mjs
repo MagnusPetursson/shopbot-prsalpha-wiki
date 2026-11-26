@@ -30,7 +30,7 @@ const RACK_Z = [84, 87];
 const RACK_T = 1.4;
 const FAR = { outer: T.farOuter, inner: T.farOuter + T.sideW, sign: -1 };
 const NEAR = { outer: T.nearOuter, inner: T.nearOuter - T.sideW, sign: 1 };
-const LEG_XS = [12, 206, 400];
+const LEG_XS = [T.x0 + 12, (T.x0 + T.x1 - 7.5) / 2, T.x1 - 19.5];
 const PLATE = { bottomHalf: 25, topHalf: 15, z0: 78, z1: 126, t: 2, gap: 1.6 };
 const BEAM = { half: 6, z: [101, 126] };
 const CAR = { half: 20, z: [99, 134], x: [10, 12] }; // x relative to beam centre
@@ -74,9 +74,10 @@ function leg(x, side) {
   disc("stand.stem", F, 3, 6, 1.1, { tone: "mid" });
   box("stand.leg", [x, y0, 6], [x + 7.5, y0 + 7.5, SIDE_Z[0]], { tone: "lo" }, { r: 0.6, steps: 3, inner: Ln(k.sideSeam({ x, y: y0, w: 7.5, d: 7.5, r: 0.6 }, 9, P, 3), { tone: "faint" }) });
   // gusset brace: a diagonal bar from the leg up to the side extrusion, on the +x side of the leg
-  const edge = x + 7.5;
+  const inward = x === LEG_XS[2] ? -1 : 1;
+  const edge = inward > 0 ? x + 7.5 : x;
   const BF = G.frameOf([0, y0 + 3.75 - 2.2, 0], AY, AX, AZ);
-  prism("stand.brace", BF, [[edge, 33], [edge + 30, SIDE_Z[0] - 2], [edge + 30, SIDE_Z[0]], [edge, 35]], 0, 4.4, { tone: "lo" });
+  prism("stand.brace", BF, [[edge, 33], [edge + inward * 30, SIDE_Z[0] - 2], [edge + inward * 30, SIDE_Z[0]], [edge, 35]], 0, 4.4, { tone: "lo" });
   // upper table support: steel channel under the side at this station, reaching across to the other side
   if (side === NEAR) box("stand.support", [x, FAR.inner, SIDE_Z[0] - 6], [x + 7.5, NEAR.inner, SIDE_Z[0]], { tone: "lo" }, { r: 0.4, steps: 2 });
   // lower cross stretcher between the leg pair
@@ -109,13 +110,14 @@ sideOf(NEAR, "near");
 // cross supports and the deck
 setLayer(LAYER.nearStatic, "stand");
 for (let i = 0; i < 9; i++) {
-  const x = 6 + i * 50.5;
+  const x = T.x0 + 6 + i * (T.x1 - T.x0 - 15) / 8;
   box("stand.bearer", [x, FAR.inner, 80], [x + 5, NEAR.inner, 86], { tone: "mid" }, { r: 0.4, steps: 2 });
 }
 box("deck.ply", [T.x0 + 2, FAR.inner, 86], [T.x1 - 2, NEAR.inner, 88], { tone: "lo" }, { r: 0.3, steps: 2 });
 {
-  const zones = [0, 1, 2, 3].map((i) => k.planOutline({ x: 8 + i * 102, y: FAR.inner + 8, w: 96, d: NEAR.inner - FAR.inner - 16, r: 1.5 }, DECK_TOP, P, 3)).join("");
-  const screws = Dots([0, 1, 2, 3].flatMap((i) => [at([8 + i * 102 + 3, FAR.inner + 4, DECK_TOP]), at([8 + i * 102 + 93, NEAR.inner - 4, DECK_TOP])]), { size: 0.45, tone: "lo" });
+  const pitch = (T.x1 - T.x0 - 11) / 4;
+  const zones = [0, 1, 2, 3].map((i) => k.planOutline({ x: T.x0 + 8 + i * pitch, y: FAR.inner + 8, w: pitch - 6, d: NEAR.inner - FAR.inner - 16, r: 1.5 }, DECK_TOP, P, 3)).join("");
+  const screws = Dots([0, 1, 2, 3].flatMap((i) => [at([T.x0 + 8 + i * pitch + 3, FAR.inner + 4, DECK_TOP]), at([T.x0 + 8 + i * pitch + pitch - 9, NEAR.inner - 4, DECK_TOP])]), { size: 0.45, tone: "lo" });
   box("deck", [T.x0 + 2, FAR.inner, 88], [T.x1 - 2, NEAR.inner, DECK_TOP], { tone: "lo" }, { r: 0.4, steps: 2, bevel: 0.4, extra: Ln(zones, { tone: "faint" }) + screws, ground: true });
 }
 // ruler strip on the near edge of the deck, machine X in 10 cm steps counting from the origin
@@ -274,14 +276,14 @@ mesh({ kind: "lathe", name: "zplate.post", F: { o: ZZ.post, a: [0, 0, 1], u: [1,
 }
 
 // ---------------------------------------------------------------- X cable carrier trough and brackets (front side)
-const XCHAIN = { troughY: 244, troughZ: 69.2, fixedX: 203, bracketZ: 97.2, r: 14 };
+const XCHAIN = { troughY: 244, troughZ: 69.2, fixedX: (T.x0 + T.x1 - 13) / 2, bracketZ: 97.2, r: 14 };
 {
   setLayer(LAYER.front, "stand");
-  const TR = { y0: 240.5, y1: 247.5, z0: 66, z1: 72, x0: 15, x1: 391 };
+  const TR = { y0: 240.5, y1: 247.5, z0: 66, z1: 72, x0: T.x0 + 15, x1: T.x1 - 28 };
   box("xchain.trough", [TR.x0, TR.y0, TR.z0], [TR.x1, TR.y1, TR.z0 + 1], { tone: "lo" });
   for (const y of [TR.y0, TR.y1 - 0.7]) box("xchain.trough", [TR.x0, y, TR.z0 + 1], [TR.x1, y + 0.7, TR.z1], { tone: "lo" });
   box("xchain.fixed", [XCHAIN.fixedX - 1.2, TR.y0 + 0.7, TR.z0 + 1], [XCHAIN.fixedX, TR.y1 - 0.7, TR.z1], { tone: "lo" });
-  for (const x of [60, 203, 350]) {
+  for (const x of [TR.x0 + 45, XCHAIN.fixedX, TR.x1 - 41]) {
     box("xchain.bracket", [x, NEAR.outer, TR.z0 - 2], [x + 2.4, NEAR.outer + 2.4, 76], { tone: "lo" });
     box("xchain.bracket", [x, NEAR.outer + 2.4, TR.z0 - 2], [x + 2.4, TR.y1, TR.z0], { tone: "lo" });
   }
@@ -572,7 +574,7 @@ const body = [
   `<g class="sb-front">${ofLayer(LAYER.front)}${live("xchain", "stand")}${live("hose.boom", "stand")}</g>`,
 ].join("");
 
-const LABEL_TEXT = "A ShopBot PRSalpha 144-60 CNC router seen from the operator's corner: a blue steel-legged table with aluminium side extrusions carrying hardened V-rails and racks, a gantry on tapered blue end plates driven by a closed-loop stepper on each side, a YZ car on the gantry beam with its Y and Z motors facing the viewer, a Z extrusion carrying the spindle plate, an HSD spindle with collet, bit and brush dust foot, a 4-inch hose up to an overhead boom and down to a two-bag dust collector, cable carriers along the front side and over the gantry, and the control box, VFD, pendant and PC at the X = 0 end.";
+const LABEL_TEXT = "A ShopBot PRSalpha 120-60 CNC router seen from the operator's corner: a blue steel-legged table with aluminium side extrusions carrying hardened V-rails and racks, a gantry on tapered blue end plates driven by a closed-loop stepper on each side, a YZ car on the gantry beam with its Y and Z motors facing the viewer, a Z extrusion carrying the spindle plate, an HSD spindle with collet, bit and brush dust foot, a 4-inch hose up to an overhead boom and down to a two-bag dust collector, cable carriers along the front side and over the gantry, and the control box, VFD, pendant and PC at the X = 0 end.";
 const svg = k.figureSvg({ width: W, height: H, label: LABEL_TEXT, body: [body] });
 
 // ---------------------------------------------------------------- the tool close-up
@@ -608,10 +610,10 @@ const controls = `<div class="sb-transport" role="group" aria-label="File transp
 <label class="sb-speed">clock <select data-speed aria-label="Clock speed">${speeds}</select></label>
 <button type="button" class="sb-tb sb-tour" data-tour title="Automatic tour of the file and the faults" aria-pressed="false">tour</button>
 </div>`;
-const caption = `ShopBot PRSalpha 144-60, viewed from the operator’s corner. Catalogue reference movement area ${Math.round(MACHINE.travel.x)} × ${Math.round(MACHINE.travel.y)} × ${MACHINE.travel.z} cm (153 × 61 × 8 in). Two closed-loop alphaStep motors, one on each tapered end plate, pull the gantry along racks on the outside of the aluminium table sides through ${MACHINE.gearbox}:1 gearboxes and 30-tooth pinions; V-wheels on the inside of the plates ride hardened rails on top of the sides. The YZ car hangs on a top V-rail and a lower V-rail on the beam's front face and is driven by the Y motor through the rack between them; the Z extrusion runs in bearing blocks on the car and is lifted by the Z motor on a rack along its side. One step is 0.01 mm; rapids reach 760 mm/s. The HSD spindle holds a ${MACHINE.toolDia * 10} mm two-flute bit in an ER25 collet at ${MACHINE.rpm} rpm; at ${FEED.xy * 10} mm/s the chipload is ${chipload(FEED.xy).toFixed(2)} mm per tooth. Press Run to cut a 600 × 400 mm profile in two passes and a 300 × 200 mm pocket into an 18 mm plywood sheet (the clock runs ${SPEED}× faster than the machine by default; the transport bar scrubs, steps and changes the clock), or pick a fault to see which part fails, why, and what cures it.`;
+const caption = `ShopBot PRSalpha 120-60, viewed from the operator’s corner. Catalogue reference movement area ${Math.round(MACHINE.travel.x)} × ${Math.round(MACHINE.travel.y)} × ${MACHINE.travel.z} cm (129 × 61 × 8 in). Two closed-loop alphaStep motors, one on each tapered end plate, pull the gantry along racks on the outside of the aluminium table sides through ${MACHINE.gearbox}:1 gearboxes and 30-tooth pinions; V-wheels on the inside of the plates ride hardened rails on top of the sides. The YZ car hangs on a top V-rail and a lower V-rail on the beam's front face and is driven by the Y motor through the rack between them; the Z extrusion runs in bearing blocks on the car and is lifted by the Z motor on a rack along its side. One step is 0.01 mm; rapids reach 760 mm/s. The HSD spindle holds a ${MACHINE.toolDia * 10} mm two-flute bit in an ER25 collet at ${MACHINE.rpm} rpm; at ${FEED.xy * 10} mm/s the chipload is ${chipload(FEED.xy).toFixed(2)} mm per tooth. Press Run to cut a 600 × 400 mm profile in two passes and a 300 × 200 mm pocket into an 18 mm plywood sheet (the clock runs ${SPEED}× faster than the machine by default; the transport bar scrubs, steps and changes the clock), or pick a fault to see which part fails, why, and what cures it.`;
 const plate = k.plateHtml({
   fig: "Fig 1",
-  title: "ShopBot PRSalpha 144-60",
+  title: "ShopBot PRSalpha 120-60",
   hint: "",
   readout: "idle",
   keys: [
@@ -634,13 +636,13 @@ const faults = `<div class="sb-faults" role="group" aria-label="Fault modes">${f
 const html = `<style>${CSS}</style><div class="sb-figures">${plate.replace(`<figcaption class="iso-legend">`, `<figcaption class="iso-legend">${faults}`)}${insetPlate}</div>`;
 
 const script = kitScript() + latheScript + tubeScript + routesScript + LIVE;
-const page = k.pageHtml({ title: "ShopBot PRSalpha 144-60", theme: THEME, body: html, script, width: 740 });
+const page = k.pageHtml({ title: "ShopBot PRSalpha 120-60", theme: THEME, body: html, script, width: 740 });
 const name = THEME === "light" ? "shopbot-light.html" : "shopbot.html";
 writeFileSync(join(HERE, name), page);
 writeFileSync(join(HERE, THEME === "light" ? "fragment-figure-light.html" : "fragment-figure.html"), html);
 writeFileSync(join(HERE, "fragment-script.js"), script);
 const doc = `<style>${PROSE_CSS}</style><article class="sb-doc">${INTRO}<div class="sb-figure-wrap">${html}</div>${AFTER_FIGURE}${faultsHtml()}${MAINTENANCE}${sourcesHtml()}</article>`;
-const docPage = k.pageHtml({ title: "ShopBot PRSalpha 144-60 — anatomy, mechanisms and failure modes", theme: THEME, body: doc, script, width: 740 });
+const docPage = k.pageHtml({ title: "ShopBot PRSalpha 120-60 — anatomy, mechanisms and failure modes", theme: THEME, body: doc, script, width: 740 });
 writeFileSync(join(HERE, THEME === "light" ? "shopbot-explainer-light.html" : "shopbot-explainer.html"), docPage);
 // ---------------------------------------------------------------- WebGL variant: a full-viewport inspect/operate surface
 {
@@ -665,7 +667,7 @@ writeFileSync(join(HERE, THEME === "light" ? "shopbot-explainer-light.html" : "s
   const glBody = `<div class="sbx" data-drawer="open">
 <section class="sbx-view" aria-label="3D viewer">
 <div class="sb-gl-stage" tabindex="0" role="application" aria-label="ShopBot PRSalpha CNC router in 3D. Drag or arrow keys to orbit, wheel or plus and minus to zoom, shift-drag or shift-arrows to pan. Space pauses the simulation; use the Run button to start. On the real machine Space stops motion. 1 to 9 and S stage a fault, N and P step through it, Escape closes it."><canvas aria-hidden="true"></canvas><div class="sbx-callouts" data-callouts aria-hidden="true"></div><div class="sb-gl-fallback" hidden>This browser has no WebGL2; use the SVG version of the figure.</div><span class="sb-sr" role="status" aria-live="polite" data-status></span></div>
-<header class="sbx-head"><h1>ShopBot PRSalpha 144-60</h1><span class="sbx-meta">Interactive 3D model</span><output class="sbx-readout" data-readout>idle</output></header>
+<header class="sbx-head"><h1>ShopBot PRSalpha 120-60</h1><span class="sbx-meta">Interactive 3D model</span><output class="sbx-readout" data-readout>idle</output></header>
 <footer class="sbx-cap"><span class="sbx-cap-n" data-beat>Ready</span><div class="sbx-cap-body"><p class="sbx-cap-text" data-caption></p><p class="sbx-cap-todo" data-todo hidden></p></div><div class="sbx-cap-nav" data-beatnav hidden>${btn(`data-beat-prev aria-label="Previous step" aria-keyshortcuts="P"`, "‹ Prev")}${btn("data-beat-replay", "Replay")}${btn(`data-beat-auto aria-pressed="true" title="Advance the steps automatically"`, "Auto")}${btn(`data-beat-next aria-label="Next step" aria-keyshortcuts="N"`, "Next ›")}${btn(`data-beat-close aria-keyshortcuts="Escape"`, "Close")}</div></footer>
 ${btn(`class="sbx-drawer-btn" data-drawer-toggle aria-expanded="true" aria-controls="sbx-inspector"`, "Inspector")}
 </section>
@@ -705,7 +707,7 @@ ${btn(`data-rewind title="Rewind (Home)" aria-label="Rewind"`, ico("M2 2v8M10 2 
 </section>
 </aside>
 </div>`;
-  const glPage = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ShopBot PRSalpha 144-60 — 3D</title><style>${k.ISO_CSS}${GL_CSS}</style></head><body class="iso sbx-body" data-theme="${THEME}">${glBody}<script type="module">${(latheScript + routesScript + GL_LIVE).replace(/<\/(script)/gi, "<\\/$1")}</script></body></html>`;
+  const glPage = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ShopBot PRSalpha 120-60 — 3D</title><style>${k.ISO_CSS}${GL_CSS}</style></head><body class="iso sbx-body" data-theme="${THEME}">${glBody}<script type="module">${(latheScript + routesScript + GL_LIVE).replace(/<\/(script)/gi, "<\\/$1")}</script></body></html>`;
   writeFileSync(join(HERE, THEME === "light" ? "shopbot-3d-light.html" : "shopbot-3d.html"), glPage);
   console.log("wrote 3d", `${(glPage.length / 1024).toFixed(0)} KB`, `${MESH.length} meshes`);
 }
